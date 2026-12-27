@@ -425,7 +425,7 @@ export const CATALOG: Catalog = {
   'maple-preview-tq1_0': llm('deepgrove/maple-preview-GGUF', 'maple-preview-TQ1_0-head-Q4_K.gguf', 'Maple Preview 20B-A1B TQ1_0 (1-bit)', '20B-A1B', 4984, false, 'mit'),
   'bonsai-27b-q1_0': llm('prism-ml/Bonsai-27B-gguf', 'Bonsai-27B-Q1_0.gguf', 'PrismML Bonsai 27B (1-bit)', '27B', 3803, false, 'apache2'),
 
-  // ---- Added December 2026. These need the llama.cpp engine of an SDK release after 0.20.34. ----
+  // ---- Added December 2026. These need the llama.cpp engine of an SDK release after 0.20.38. ----
   'lfm2.5-350m': llm('LiquidAI/LFM2.5-350M-GGUF', 'LFM2.5-350M-Q4_K_M.gguf', 'LFM2.5 350M', '350M', 219, false, 'lfm1'),
   'lfm2.5-1.2b-jp': llm('LiquidAI/LFM2.5-1.2B-JP-202606-GGUF', 'LFM2.5-1.2B-JP-202606-Q4_K_M.gguf', 'LFM2.5 1.2B Japanese', '1.2B', 697, false, 'lfm1'),
   'lfm3-1.7b': llm('LiquidAI/LFM3-1.7B-GGUF', 'LFM3-1.7B-Q4_K_M.gguf', 'LFM3 1.7B', '1.7B', 1049, false, 'lfm1'),
