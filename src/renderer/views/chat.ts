@@ -378,7 +378,7 @@ class ChatView implements ViewInstance {
     try {
       const stream = window.runanywhere.llm.generateStream(history, options);
       this.stream = stream;
-      await this.consumeStream(stream, assistantMessage.id);
+      await this.consumeStream(stream, assistantMessage.id, settings.reasoning);
     } catch (error) {
       log.error('generate failed', error);
       this.store.update((c) => {
@@ -411,7 +411,11 @@ class ChatView implements ViewInstance {
     this.liveStream = stream;
   }
 
-  private async consumeStream(stream: GenerationHandle, assistantId: string): Promise<void> {
+  private async consumeStream(
+    stream: GenerationHandle,
+    assistantId: string,
+    showReasoning: boolean,
+  ): Promise<void> {
     let answer = '';
     let thinking = '';
 
@@ -422,7 +426,8 @@ class ChatView implements ViewInstance {
       error?: string,
     ): void => {
       if (nextAnswer !== undefined) answer = nextAnswer;
-      if (nextThinking !== undefined) thinking = nextThinking;
+      // The final result carries reasoning even when the user turned it off.
+      if (showReasoning && nextThinking !== undefined) thinking = nextThinking;
       this.store.update((c) => {
         const message = c.messages.find((m) => m.id === assistantId);
         if (message === undefined) return;
