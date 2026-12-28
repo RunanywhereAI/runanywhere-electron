@@ -11,6 +11,7 @@ import { createDownloadProgress, type DownloadProgressControl } from '../compone
 import { icon } from '../components/icons';
 import { showError, showToast } from '../components/toast';
 import { groupByOrg } from '../../shared/model-org';
+import type { Modality } from '../../shared/settings';
 import { escapeHtml, formatSize } from '../services/format';
 import { logger } from '../services/logger';
 import { saveAppSettings } from '../services/settings';
@@ -28,6 +29,13 @@ const BROWSE_CATEGORIES = new Set([
   'SEGMENTATION',
   'VOICE_ACTIVITY',
 ]);
+
+/** Which saved choice a loaded model becomes. The screens read it through `selectedModel`. */
+const CHOICE_BY_CATEGORY: Readonly<Partial<Record<string, Modality>>> = {
+  LANGUAGE: 'llm',
+  VISION: 'vlm',
+  EMBEDDING: 'embedder',
+};
 
 type RowAction = 'download' | 'load' | 'unload' | 'busy';
 
@@ -347,8 +355,9 @@ class ModelsView implements ViewInstance {
     try {
       await window.runanywhere.models.load(model.id);
       showToast(`${model.name} loaded`, 'success');
-      if (model.category === 'LANGUAGE') {
-        await saveAppSettings({ models: { llm: model.id } });
+      const modality = CHOICE_BY_CATEGORY[model.category];
+      if (modality !== undefined) {
+        await saveAppSettings({ models: { [modality]: model.id } });
       }
     } catch (error) {
       log.error('load failed', error);

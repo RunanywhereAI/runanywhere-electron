@@ -96,6 +96,8 @@ export const LICENSES = {
     name: 'NVIDIA Open Model License',
     url: 'https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/',
   },
+  // NVIDIA's Nemotron 3.5 models.
+  openMdw: { name: 'OpenMDW 1.1', url: 'https://openmdw.ai/license/1-1/' },
   // BigScience Open RAIL-M: open, but with use-based restrictions (unlike a
   // plain permissive license), so it must not be folded into `apache2`/`mit`.
   openrailM: {
@@ -424,6 +426,41 @@ export const CATALOG: Catalog = {
   'bonsai-8b-q1_0': llm('prism-ml/Bonsai-8B-gguf', 'Bonsai-8B-Q1_0.gguf', 'PrismML Bonsai 8B (1-bit)', '8B', 1159, false, 'apache2'),
   'maple-preview-tq1_0': llm('deepgrove/maple-preview-GGUF', 'maple-preview-TQ1_0-head-Q4_K.gguf', 'Maple Preview 20B-A1B TQ1_0 (1-bit)', '20B-A1B', 4984, false, 'mit'),
   'bonsai-27b-q1_0': llm('prism-ml/Bonsai-27B-gguf', 'Bonsai-27B-Q1_0.gguf', 'PrismML Bonsai 27B (1-bit)', '27B', 3803, false, 'apache2'),
+
+  // ---- Added December 2026. These need the llama.cpp engine of an SDK release after 0.20.38. ----
+  'lfm2.5-350m': llm('LiquidAI/LFM2.5-350M-GGUF', 'LFM2.5-350M-Q4_K_M.gguf', 'LFM2.5 350M', '350M', 219, false, 'lfm1'),
+  'lfm2.5-1.2b-jp': llm('LiquidAI/LFM2.5-1.2B-JP-202606-GGUF', 'LFM2.5-1.2B-JP-202606-Q4_K_M.gguf', 'LFM2.5 1.2B Japanese', '1.2B', 697, false, 'lfm1'),
+  'lfm3-1.7b': llm('LiquidAI/LFM3-1.7B-GGUF', 'LFM3-1.7B-Q4_K_M.gguf', 'LFM3 1.7B', '1.7B', 1049, false, 'lfm1'),
+  'bonsai-2-2b': llm('prism-ml/Ternary-Bonsai-2-2B-gguf', 'Ternary-Bonsai-2-2B-Q2_0.gguf', 'PrismML Bonsai 2 2B', '2B', 521),
+  'bonsai-2-4b': llm('prism-ml/Ternary-Bonsai-2-4B-gguf', 'Ternary-Bonsai-2-4B-Q2_0.gguf', 'PrismML Bonsai 2 4B', '4B', 1156),
+  'bonsai-2-9b': llm('prism-ml/Ternary-Bonsai-2-9B-gguf', 'Ternary-Bonsai-2-9B-Q2_0.gguf', 'PrismML Bonsai 2 9B', '9B', 2438, true),
+  'nemotron-3.5-bolt-e2b': llm('nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB', 'Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf', 'Nemotron 3.5 Bolt E2B', '2B eff.', 3905, true, 'openMdw'),
+  'bonsai-2-2b-vl': vlm('prism-ml/Ternary-Bonsai-2-2B-gguf', 'Ternary-Bonsai-2-2B-Q2_0.gguf', 'Ternary-Bonsai-2-2B-mmproj-BF16.gguf', 'PrismML Bonsai 2 2B Vision', '2B', 1162),
+  'lfm2.5-vl-450m': vlm('LiquidAI/LFM2.5-VL-450M-GGUF', 'LFM2.5-VL-450M-Q4_K_M.gguf', 'mmproj-LFM2.5-VL-450m-BF16.gguf', 'LFM2.5-VL 450M', '450M', 400, false, 'lfm1'),
+  'lfm3-vl-2b': vlm('LiquidAI/LFM3-VL-2B-GGUF', 'LFM3-VL-2B-Q4_K_M.gguf', 'mmproj-LFM3-VL-2B-BF16.gguf', 'LFM3-VL 2B', '2B', 1410, false, 'lfm1'),
+  'qwen3-vl-2b': vlm('Qwen/Qwen3-VL-2B-Instruct-GGUF', 'Qwen3VL-2B-Instruct-Q4_K_M.gguf', 'mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf', 'Qwen3-VL 2B Instruct', '2B', 1481),
+  'qwen3-vl-4b': vlm('Qwen/Qwen3-VL-4B-Instruct-GGUF', 'Qwen3VL-4B-Instruct-Q4_K_M.gguf', 'mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf', 'Qwen3-VL 4B Instruct', '4B', 2815, true),
+  'embeddinggemma-2': {
+    type: 'embedder',
+    framework: 'LLAMA_CPP',
+    files: [{ url: `${HF}/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q4_K_XL.gguf`, as: 'model.gguf' }],
+    primary: 'model.gguf',
+    label: 'EmbeddingGemma 2',
+    params: '744M',
+    sizeMB: 168,
+    license: LICENSES.apache2.name,
+    licenseUrl: LICENSES.apache2.url,
+  },
+  'lfm2.5-8b-a1b': llm('LiquidAI/LFM2.5-8B-A1B-GGUF', 'LFM2.5-8B-A1B-Q4_K_M.gguf', 'LFM2.5 8B-A1B', '8B-A1B', 4917, true, 'lfm1'),
+  'nemotron-3.5-lightning-30b-a3b': llm('ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF', 'NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf', 'Nemotron 3.5 Lightning 30B-A3B', '30B-A3B', 18023, true, 'openMdw'),
+  'muse-glimmer-1.5-30b': llm('meta-models/Muse-Glimmer-1.5-30B-GGUF', 'Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf', 'Muse Glimmer 1.5 30B', '30B', 14960, true),
+  'bonsai-2-27b': llm('prism-ml/Ternary-Bonsai-2-27B-gguf', 'Ternary-Bonsai-2-27B-Q2_0.gguf', 'PrismML Bonsai 2 27B', '27B', 7273, true),
+  'ornith-1.5-9b': llm('ornith-ai/Ornith-1.5-9B-GGUF', 'Ornith-1.5-9B-Q4_K_M.gguf', 'Ornith 1.5 9B', '9B', 5512, true, 'mit'),
+  'bonsai-2-9b-vl': vlm('prism-ml/Ternary-Bonsai-2-9B-gguf', 'Ternary-Bonsai-2-9B-Q2_0.gguf', 'Ternary-Bonsai-2-9B-mmproj-BF16.gguf', 'PrismML Bonsai 2 9B Vision', '9B', 3317, true),
+  'bonsai-2-27b-vl': vlm('prism-ml/Ternary-Bonsai-2-27B-gguf', 'Ternary-Bonsai-2-27B-Q2_0.gguf', 'Ternary-Bonsai-2-27B-mmproj-BF16.gguf', 'PrismML Bonsai 2 27B Vision', '27B', 8161, true),
+  'qwen3-vl-8b': vlm('Qwen/Qwen3-VL-8B-Instruct-GGUF', 'Qwen3VL-8B-Instruct-Q4_K_M.gguf', 'mmproj-Qwen3VL-8B-Instruct-F16.gguf', 'Qwen3-VL 8B Instruct', '8B', 5900, true),
+  'nemotron-3.5-bolt-e4b': vlm('nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB', 'Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf', 'Nemotron-3.5-Bolt-E4B-mmproj-BF16.gguf', 'Nemotron 3.5 Bolt E4B Vision', '4B eff.', 6840, true, 'openMdw'),
+  'inkling-2-mini': vlm('unsloth/Inkling-2-Mini-GGUF', 'Inkling-2-Mini-UD-Q4_K_M.gguf', 'mmproj-F16.gguf', 'Inkling 2 Mini 26B', '26B', 16451, true),
 };
 
 /** Human label for a modality, as the model picker and chips show it. */
