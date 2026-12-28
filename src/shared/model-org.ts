@@ -41,6 +41,7 @@ const ORG_MATCHERS: ReadonlyArray<{ key: string; name: string; test: RegExp }> =
   { key: 'alibaba', name: 'Alibaba', test: /qwen/ },
   { key: 'liquid', name: 'Liquid AI', test: /lfm/ },
   { key: 'thinking-machines', name: 'Thinking Machines', test: /inkling/ },
+  { key: 'ornith', name: 'Ornith', test: /ornith/ },
   { key: 'mistral', name: 'Mistral AI', test: /mistral|ministral/ },
   { key: 'hugging-face', name: 'Hugging Face', test: /smollm|smolvlm/ },
   { key: 'openai', name: 'OpenAI', test: /whisper/ },
